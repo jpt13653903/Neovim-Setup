@@ -38,6 +38,7 @@ require("tree-sitter-manager").setup({
         'matlab',
         'mermaid',
         'objdump',
+        'pascal',
         'passwd',
         'python',
         'ssh_config',
