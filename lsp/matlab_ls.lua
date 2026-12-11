@@ -1,12 +1,22 @@
 local ignored_codes = {
     NOPTS = true,
-    CLALL = true
+    CLALL = true,
+    GVMIS = true
 }
 
 return {
     cmd = { 'matlab-language-server', '--stdio' },
     filetypes = { 'matlab' },
     root_markers = { '.git' },
+    on_attach = function(client, bufnr)
+        client.server_capabilities.semanticTokensProvider = nil
+        vim.lsp.completion.enable(true, client.id, bufnr, {
+            autotrigger = false,
+            convert = function(item)
+                return { abbr = item.label:gsub('%b()', '') }
+            end,
+        })
+    end,
     settings = {
         MATLAB = {
             installPath = 'C:/Program Files/MATLAB/R2025b',  -- your MATLAB folder
