@@ -13,6 +13,22 @@ custom_catppuccin.normal  .c.fg = '#A1A8BF'
 
 lualine = require('lualine')
 
+-- Like lualine's 'filename' with path = 1, but relative to the tab/global cwd.
+local function filename()
+    local name = vim.api.nvim_buf_get_name(0)
+    if name == '' then return '[No Name]' end
+    local cwd = vim.fn.getcwd(-1, 0)
+    local shown = vim.fs.relpath(cwd, name) or vim.fn.fnamemodify(name, ':~')
+    if shown == '.' then shown = './' end
+    if vim.bo.filetype == 'directory' then return shown end
+    if vim.bo.modified then
+        shown = shown .. ' [+]'
+    elseif not vim.bo.modifiable or vim.bo.readonly then
+        shown = shown .. ' [-]'
+    end
+    return shown
+end
+
 my_tabline = {
     lualine_a = {{
         'tabs',
@@ -51,7 +67,7 @@ lualine.setup {
     sections = {
         lualine_a = {},
         lualine_b = {'filetype'},
-        lualine_c = {{ 'filename', path = 1 }},
+        lualine_c = { filename },
         lualine_x = {'encoding'},
         lualine_y = {'location', 'progress'},
         lualine_z = {{ 'fileformat', symbols = { unix = 'U', dos = 'D', mac = 'M' } } }
@@ -59,7 +75,7 @@ lualine.setup {
     inactive_sections = {
         lualine_a = {},
         lualine_b = {},
-        lualine_c = {{ 'filename', path = 1 }},
+        lualine_c = { filename },
         lualine_x = {'location'},
         lualine_y = {},
         lualine_z = {}
