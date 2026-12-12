@@ -4,6 +4,7 @@ vim.filetype.add({extension = {
 
     bsc       = 'bsc',
 
+    h         = 'cpp',
     inc       = 'cpp',
     ipp       = 'cpp',
     tcc       = 'cpp',

@@ -27,6 +27,7 @@ require("tree-sitter-manager").setup({
         'hungarian',
         'ini',
         'javascript',
+        'jinja',
         'json',
         'json5',
         'julia',
@@ -96,6 +97,14 @@ local tcl = vim.api.nvim_get_runtime_file('parser/tcl.*', false)[1]
 for _, lang in ipairs({ 'qsf', 'sdc' }) do
     vim.treesitter.language.add(lang, { path = tcl, symbol_name = 'tcl' })
 end
+
+vim.treesitter.query.add_directive('jinja-host-lang!', function(_, _, source, _, metadata)
+    if type(source) ~= 'number' then return end
+    local inner = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(source), ':r')
+    local ft    = vim.filetype.match({ filename = inner })
+    lang = ft and vim.treesitter.language.get_lang(ft)
+    if lang then metadata['injection.language'] = lang end
+end, { force = true })
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "vhdl",
