@@ -38,6 +38,7 @@ require("tree-sitter-manager").setup({
         'markdown',
         'matlab',
         'mermaid',
+        'mif',
         'objdump',
         'pascal',
         'passwd',
@@ -53,20 +54,6 @@ require("tree-sitter-manager").setup({
         'yaml',
     },
     languages = {
-        systemverilog = {
-            install_info = {
-                url      = 'https://github.com/gmlarumbe/tree-sitter-systemverilog',
-                revision = 'master',
-            },
-        },
-        vhdl = {
-            install_info = {
-                url      = 'https://github.com/jpt13653903/tree-sitter-vhdl',
-                revision = 'develop',
-                queries  = 'queries/Neovim',
-                use_repo_queries = true,
-            },
-        },
         alcha = {
             install_info = {
                 url              = "https://github.com/jpt13653903/tree-sitter-alcha.git",
@@ -82,6 +69,28 @@ require("tree-sitter-manager").setup({
                 files            = { 'src/parser.c', 'src/scanner.c' },
                 revision         = 'master',
                 queries          = 'queries/hungarian',
+                use_repo_queries = true,
+            },
+        },
+        mif = {
+            install_info = {
+                url              = 'https://github.com/jpt13653903/tree-sitter-mif',
+                revision         = 'master',
+                queries          = 'queries',
+                use_repo_queries = true,
+            },
+        },
+        systemverilog = {
+            install_info = {
+                url      = 'https://github.com/gmlarumbe/tree-sitter-systemverilog',
+                revision = 'master',
+            },
+        },
+        vhdl = {
+            install_info = {
+                url              = 'https://github.com/jpt13653903/tree-sitter-vhdl',
+                revision         = 'develop',
+                queries          = 'queries/Neovim',
                 use_repo_queries = true,
             },
         },
