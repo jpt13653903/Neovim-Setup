@@ -29,7 +29,6 @@ vim.opt.cindent       = false
 
 -- vim.opt.foldmethod    = 'expr'
 -- vim.opt.foldexpr      = 'v:lua.vim.treesitter.foldexpr()'
--- -- vim.opt.foldtext      = 'v:lua.vim.treesitter.foldtext()'
 -- vim.opt.foldenable    = false
 
 vim.opt.foldmethod     = 'indent'
@@ -38,10 +37,9 @@ vim.opt.foldcolumn     = '2'
 vim.opt.foldlevel      = 99
 vim.opt.foldlevelstart = 99
 
-function MyFoldText()
+vim.opt.foldtext = function()
     return '----- ' .. vim.v.foldend - vim.v.foldstart + 1 .. ' Lines -----'
 end
-vim.opt.foldtext = 'v:lua.MyFoldText()'
 vim.opt.fillchars = { eob = '-', fold = ' ' }
 
 vim.opt.spell     = true

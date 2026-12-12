@@ -29,11 +29,11 @@ local live_multigrep = function(opts)
                 table.insert(args, pieces[2])
             end
 
-            ---@diagnostic disable-next-line: deprecated
-            return vim.tbl_flatten {
-                args,
-                { "--color=never", "--no-heading", "--with-filename", "--line-number", "--column", "--smart-case" }
-            }
+            vim.list_extend(args, {
+                "--color=never", "--no-heading", "--with-filename",
+                "--line-number", "--column", "--smart-case"
+            })
+            return args
         end,
 
         entry_maker = make_entry.gen_from_vimgrep(opts),
@@ -51,20 +51,15 @@ end
 --------------------------------------------------------------------------------
 
 local goto_file = function(opts)
-    filename = vim.fn.expand('<cword>')
+    local filename = vim.fn.expand('<cword>')
 
     opts = opts or {}
     opts.cwd = opts.cwd or vim.uv.cwd()
 
-    find_command = { 'rg',
+    local find_command = { 'rg',
         '--files', '--color=never', '--no-heading', '--with-filename',
         '--line-number', '--column', '--smart-case',
         '-g', '*' .. filename .. '*'
-    }
-
-    ---@diagnostic disable-next-line: deprecated
-    find_command = vim.tbl_flatten {
-        find_command,
     }
 
     pickers.new(opts, {

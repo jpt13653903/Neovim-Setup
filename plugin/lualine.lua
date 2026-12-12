@@ -11,7 +11,7 @@ custom_catppuccin.normal  .c.bg = '#1e1e2e'
 custom_catppuccin.inactive.c.bg = '#181824'
 custom_catppuccin.normal  .c.fg = '#A1A8BF'
 
-lualine = require('lualine')
+local lualine = require('lualine')
 
 -- Like lualine's 'filename' with path = 1, but relative to the tab/global cwd.
 local function filename()
@@ -29,10 +29,10 @@ local function filename()
     return shown
 end
 
-my_tabline = {
+local my_tabline = {
     lualine_a = {{
         'tabs',
-        max_length = vim.o.columns,
+        max_length = function() return vim.o.columns end,
         mode = 2,
         path = 0,
         tabs_color = {
@@ -86,9 +86,3 @@ lualine.setup {
     extensions = {}
 }
 
-function onResize()
-    my_tabline.lualine_a[1].max_length = vim.o.columns
-    lualine.setup { tabline = my_tabline }
-end
-
-vim.cmd.autocmd('VimResized * silent! lua onResize()')
