@@ -31,7 +31,7 @@ problems), then decide on section 2 (it changes how commenting works).
       tokens and enable completion identically. Use one LspAttach autocmd;
       each file shrinks to cmd, filetypes, root_markers (+ matlab's extras).
 
-- [ ] Drop the undotree plugin
+- [x] Drop the undotree plugin
       0.13 ships it: :packadd nvim.undotree, then :Undotree.
       Replaces mbbill/undotree and the undotree_DiffCommand = "FC" workaround.
 

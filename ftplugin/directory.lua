@@ -36,6 +36,7 @@ vim.keymap.set('n', 'f', function()
                 return
             end
         end
+        reload()
         vim.cmd.edit(vim.fn.fnameescape(path))
     end)
 end, { buf = 0, desc = 'Create file and open it' })

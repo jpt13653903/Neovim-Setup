@@ -6,8 +6,6 @@ vim.pack.add({
     { src = 'https://github.com/nvim-lua/plenary.nvim' },
     { src = 'https://github.com/nvim-telescope/telescope.nvim', version = 'master' },
 
-    { src = 'https://github.com/mbbill/undotree' },
-
     -- { src = 'https://github.com/nvim-tree/nvim-web-devicons', opt = true },
     { src = 'https://github.com/nvim-lualine/lualine.nvim' },
 
@@ -20,12 +18,6 @@ vim.pack.add({
     { src = 'https://github.com/JuliaEditorSupport/julia-vim' },
 })
 
-require('bigfile').setup({
-    size_limit = 512*1024,
-    notification = true,
-    syntax = true,
-})
+vim.cmd.packadd('nvim.undotree')
 
-require("oil").setup({
-    default_file_explorer = false
-})
+
