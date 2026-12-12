@@ -29,7 +29,6 @@ local function create_floating_window(opts)
         col       = col,
         row       = row,
         style     = 'minimal',
-        border    = 'rounded',
     }
     local win = vim.api.nvim_open_win(buf, true, win_config)
 
@@ -43,7 +42,7 @@ local function toggle_terminal()
     else
         state = create_floating_window(state)
         if vim.bo[state.buf].buftype ~= 'terminal' then
-            if vim.uv.os_uname().sysname == 'Windows_NT' then
+            if vim.fn.has('win32') == 1 then
                 vim.cmd.terminal('powershell')
             else
                 vim.cmd.terminal()

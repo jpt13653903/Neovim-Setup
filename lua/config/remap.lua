@@ -19,11 +19,7 @@ vim.keymap.set('v', 'P', '"_xP')
 
 vim.keymap.set('n', 'U', vim.cmd.redo)
 
-vim.keymap.set('n', 'Q', '<Nop>')
-
 vim.keymap.set({'i', 'v'}, '<MiddleMouse>', '<Nop>')
-
-vim.keymap.set('i', '<C-o>', '<C-x><C-o>')
 
 vim.keymap.set('n', 'j', 'gj')
 vim.keymap.set('n', 'k', 'gk')
@@ -50,11 +46,12 @@ vim.keymap.set('n', '<leader>tw', "mT:tabclose<cr>:vsp<cr>'T")
 vim.keymap.set('n', '<leader>tW', "mT:tabclose<cr>gT:vsp<cr>'T")
 vim.keymap.set('n', '<leader>wt', "<C-w>T")
 
+vim.keymap.set('n', '<leader>c', 'gcc', { remap = true })
+vim.keymap.set('v', '<leader>c', 'gc',  { remap = true })
+
 vim.keymap.set('v', '<leader>(', "s()<esc>Pl%");
 vim.keymap.set('v', '<leader>[', "s[]<esc>Pl%");
 vim.keymap.set('v', '<leader>{', "s{}<esc>Pl%");
-
-vim.keymap.set('n', '<leader>e', vim.cmd.Explore)
 
 vim.keymap.set('n', '<leader>0', function() vim.opt.foldlevel = 0 end)
 vim.keymap.set('n', '<leader>1', function() vim.opt.foldlevel = 1 end)
@@ -66,3 +63,4 @@ vim.keymap.set('n', '<leader>6', function() vim.opt.foldlevel = 6 end)
 vim.keymap.set('n', '<leader>7', function() vim.opt.foldlevel = 7 end)
 vim.keymap.set('n', '<leader>8', function() vim.opt.foldlevel = 8 end)
 vim.keymap.set('n', '<leader>9', function() vim.opt.foldlevel = 9 end)
+

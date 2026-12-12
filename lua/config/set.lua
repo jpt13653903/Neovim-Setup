@@ -1,8 +1,6 @@
 vim.opt.title        = true
 vim.opt.guifont      = 'Cascadia Code SemiLight:h11'
 
-vim.opt.encoding     = 'utf-8'
--- vim.opt.termencoding = 'utf-8'
 vim.opt.fileformat   = 'unix'
 vim.opt.fileformats  = 'unix,dos'
 
@@ -21,7 +19,6 @@ vim.opt.softtabstop   = 0
 vim.opt.shiftwidth    = 0
 vim.opt.expandtab     = true
 
-vim.opt.autoindent    = true
 vim.opt.smartindent   = true
 vim.opt.cindent       = false
 
@@ -32,7 +29,6 @@ vim.opt.cindent       = false
 
 -- vim.opt.foldmethod    = 'expr'
 -- vim.opt.foldexpr      = 'v:lua.vim.treesitter.foldexpr()'
--- -- vim.opt.foldtext      = 'v:lua.vim.treesitter.foldtext()'
 -- vim.opt.foldenable    = false
 
 vim.opt.foldmethod     = 'indent'
@@ -41,10 +37,9 @@ vim.opt.foldcolumn     = '2'
 vim.opt.foldlevel      = 99
 vim.opt.foldlevelstart = 99
 
-function MyFoldText()
+vim.opt.foldtext = function()
     return '----- ' .. vim.v.foldend - vim.v.foldstart + 1 .. ' Lines -----'
 end
-vim.opt.foldtext = 'v:lua.MyFoldText()'
 vim.opt.fillchars = { eob = '-', fold = ' ' }
 
 vim.opt.spell     = true
@@ -55,10 +50,8 @@ vim.opt.linebreak = true  -- wrap text
 
 vim.opt.cursorline = true
 
-vim.opt.hlsearch  = true
-vim.opt.incsearch = true
-
 vim.opt.completeopt = 'fuzzy,menuone,noselect,popup'
+vim.opt.winborder = 'rounded'
 
 vim.opt.scrolloff = 5
 
