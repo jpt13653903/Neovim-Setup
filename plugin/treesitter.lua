@@ -43,6 +43,7 @@ require("tree-sitter-manager").setup({
         'python',
         'ssh_config',
         'systemverilog',
+        'tcl',
         'toml',
         'vhdl',
         'vim',
@@ -90,6 +91,11 @@ require("tree-sitter-manager").setup({
     -- parser_dir = vim.fn.stdpath("data") .. "/site/parser",
     -- query_dir = vim.fn.stdpath("data") .. "/site/queries",
 })
+
+local tcl = vim.api.nvim_get_runtime_file('parser/tcl.*', false)[1]
+for _, lang in ipairs({ 'qsf', 'sdc' }) do
+    vim.treesitter.language.add(lang, { path = tcl, symbol_name = 'tcl' })
+end
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "vhdl",
