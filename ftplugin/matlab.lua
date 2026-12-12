@@ -1,6 +1,3 @@
-require('common.GenericKeymaps')
-CommentKeymap([[%]])
-
 vim.keymap.set('n', 'K', function()
     local word = vim.fn.expand('<cword>')
     if not word:match('^[%w_]+$') then

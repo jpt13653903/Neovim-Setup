@@ -44,7 +44,7 @@ problems), then decide on section 2 (it changes how commenting works).
 2. Commenting
 -------------
 
-- [ ] Replace CommentKeymap (lua/common/GenericKeymaps.lua + ~15 ftplugins)
+- [x] Replace CommentKeymap (lua/common/GenericKeymaps.lua + ~15 ftplugins)
       Neovim 0.10+ has built-in gc{motion}, gcc and visual gc, using
       'commentstring' (treesitter-aware for embedded languages). Options:
         a) switch to gc (toggles), or
