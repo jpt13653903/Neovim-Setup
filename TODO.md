@@ -35,7 +35,7 @@ problems), then decide on section 2 (it changes how commenting works).
       0.13 ships it: :packadd nvim.undotree, then :Undotree.
       Replaces mbbill/undotree and the undotree_DiffCommand = "FC" workaround.
 
-- [ ] Settings that are defaults or fixed (lua/config/set.lua)
+- [x] Settings that are defaults or fixed (lua/config/set.lua)
       encoding = 'utf-8' (always UTF-8 in Neovim, can't change),
       hlsearch, incsearch, autoindent (on by default).
       tabstop = 4 in most ftplugins repeats the global setting.

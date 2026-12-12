@@ -1,8 +1,6 @@
 vim.opt.title        = true
 vim.opt.guifont      = 'Cascadia Code SemiLight:h11'
 
-vim.opt.encoding     = 'utf-8'
--- vim.opt.termencoding = 'utf-8'
 vim.opt.fileformat   = 'unix'
 vim.opt.fileformats  = 'unix,dos'
 
@@ -21,7 +19,6 @@ vim.opt.softtabstop   = 0
 vim.opt.shiftwidth    = 0
 vim.opt.expandtab     = true
 
-vim.opt.autoindent    = true
 vim.opt.smartindent   = true
 vim.opt.cindent       = false
 
@@ -54,9 +51,6 @@ vim.opt.wrap      = false
 vim.opt.linebreak = true  -- wrap text
 
 vim.opt.cursorline = true
-
-vim.opt.hlsearch  = true
-vim.opt.incsearch = true
 
 vim.opt.completeopt = 'fuzzy,menuone,noselect,popup'
 vim.opt.winborder = 'rounded'

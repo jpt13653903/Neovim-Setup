@@ -1,8 +1,6 @@
 require('common.GenericKeymaps')
 CommentKeymap([[%]])
 
-vim.opt_local.tabstop = 4;
-
 vim.keymap.set('n', 'K', function()
     local word = vim.fn.expand('<cword>')
     if not word:match('^[%w_]+$') then
