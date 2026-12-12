@@ -102,15 +102,16 @@ vim.treesitter.query.add_directive('jinja-host-lang!', function(_, _, source, _,
     if type(source) ~= 'number' then return end
     local inner = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(source), ':r')
     local ft    = vim.filetype.match({ filename = inner })
-    lang = ft and vim.treesitter.language.get_lang(ft)
+    local lang  = ft and vim.treesitter.language.get_lang(ft)
     if lang then metadata['injection.language'] = lang end
 end, { force = true })
 
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "vhdl",
+vim.api.nvim_create_autocmd('FileType', {
     callback = function(args)
-        vim.bo[args.buf].indentexpr =
-            "v:lua.require'nvim-treesitter'.indentexpr()"
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang or #vim.treesitter.query.get_files(lang, 'indents') == 0 then return end
+        if not pcall(vim.treesitter.language.add, lang) then return end
+        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end,
 })
 
