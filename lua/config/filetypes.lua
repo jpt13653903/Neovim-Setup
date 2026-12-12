@@ -3,6 +3,7 @@ vim.filetype.add({extension = {
     ah        = 'alcha',
 
     bsc       = 'bsc',
+    BSc       = 'bsc',
 
     h         = 'cpp',
     inc       = 'cpp',
