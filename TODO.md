@@ -26,7 +26,7 @@ problems), then decide on section 2 (it changes how commenting works).
       NOTE: in both, gri goes to *definition*, not implementation; in cpp.lua it
       calls definition() twice (jump past declaration?). Decide if deliberate.
 
-- [ ] Same on_attach copied into every LSP server
+- [x] Same on_attach copied into every LSP server
       lsp/clangd.lua, lsp/matlab_ls.lua, lsp/vhdl_ls.lua all disable semantic
       tokens and enable completion identically. Use one LspAttach autocmd;
       each file shrinks to cmd, filetypes, root_markers (+ matlab's extras).

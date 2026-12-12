@@ -61,5 +61,3 @@ vim.keymap.set('n', '<leader>7', function() vim.opt.foldlevel = 7 end)
 vim.keymap.set('n', '<leader>8', function() vim.opt.foldlevel = 8 end)
 vim.keymap.set('n', '<leader>9', function() vim.opt.foldlevel = 9 end)
 
-require('config.remap_lsp')
-require('config.remap_dir_lua')
