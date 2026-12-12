@@ -6,3 +6,10 @@ vim.keymap.set('i', '<C-o>', function()
     end
 end, { desc = 'Complete (LSP or omnifunc)' })
 
+vim.keymap.set({ 'n', 'i' }, '<C-k>', function()
+    vim.lsp.buf.signature_help()
+end)
+
+vim.keymap.set('n', 'grD', function()
+    vim.lsp.buf.declaration()
+end)

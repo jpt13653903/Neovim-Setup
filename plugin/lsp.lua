@@ -10,7 +10,7 @@ vim.diagnostic.config({
 })
 
 vim.keymap.set('n', 'gl', function()
-    vim.diagnostic.open_float(0, { border = 'rounded', scope = 'cursor' })
+    vim.diagnostic.open_float(0, { scope = 'cursor' })
 end)
 
 vim.keymap.set('n', '<leader>l', function()

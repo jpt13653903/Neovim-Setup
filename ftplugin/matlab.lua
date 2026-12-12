@@ -16,22 +16,13 @@ vim.keymap.set('n', 'K', function()
             return
         end
         vim.lsp.util.open_floating_preview(vim.split(out, '\n'), 'text', {
-            border = 'rounded',
             max_height = 25,
             max_width = 120,
         })
     end))
 end, { buf = 0 })
-vim.keymap.set({ 'n', 'i' }, '<C-k>', function()
-    vim.lsp.buf.signature_help { border = 'rounded' }
-end, { buf = 0 })
+
 vim.keymap.set('n', 'gri', function()
     vim.lsp.buf.definition()
-end, { buf = 0 })
-vim.keymap.set('n', 'grr', function()
-    vim.lsp.buf.references()
-end, { buf = 0 })
-vim.keymap.set('n', 'grn', function()
-    vim.lsp.buf.rename()
 end, { buf = 0 })
 

@@ -13,13 +13,13 @@ problems), then decide on section 2 (it changes how commenting works).
       (vim.filetype.add). Only extras in ftdetect/: .ipp, .tcc, .tpp
       (ftdetect/cpp.vim). Move those into filetypes.lua, delete ftdetect/.
 
-- [ ] Rounded borders set one by one
+- [x] Rounded borders set one by one
       border = 'rounded' appears in K, <C-k>, gl and the floating terminal.
       vim.o.winborder = 'rounded' covers all floating windows.
       The K mappings in ftplugin/cpp.lua and ftplugin/vhdl.lua then mostly go.
       (The MATLAB K mapping does real work and stays.)
 
-- [ ] LSP keymaps repeat Neovim's defaults
+- [x] LSP keymaps repeat Neovim's defaults
       Since 0.11 these are mapped automatically: grn (rename), grr (references),
       gri (implementation), gra (code action), K (hover).
       ftplugin/cpp.lua and ftplugin/matlab.lua remap them.

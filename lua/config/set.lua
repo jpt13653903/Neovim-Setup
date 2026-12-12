@@ -59,6 +59,7 @@ vim.opt.hlsearch  = true
 vim.opt.incsearch = true
 
 vim.opt.completeopt = 'fuzzy,menuone,noselect,popup'
+vim.opt.winborder = 'rounded'
 
 vim.opt.scrolloff = 5
 

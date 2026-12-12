@@ -40,6 +40,13 @@ vim.keymap.set('n', 'f', function()
     end)
 end, { buf = 0, desc = 'Create file and open it' })
 
+-- Make the directory shown in this listing the global working directory
+vim.keymap.set('n', 'cd', function()
+    local dir = listing_dir()
+    vim.cmd({ cmd = 'cd', args = { dir }, magic = { file = false } })
+    vim.notify('cwd: ' .. vim.fn.getcwd(-1, -1))
+end, { buf = 0, desc = 'Set cwd to this directory' })
+
 -- Delete the file or folder under the cursor (folders recursively), after confirmation
 vim.keymap.set('n', 'D', function()
     local line = vim.api.nvim_get_current_line()
