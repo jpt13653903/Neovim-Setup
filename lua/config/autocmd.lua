@@ -26,3 +26,12 @@ vim.api.nvim_create_autocmd('FileType', {
     end,
 })
 
+-- Never force lines starting with '#' to the first column
+vim.api.nvim_create_autocmd('FileType', {
+    group = group,
+    callback = function()
+        vim.opt_local.cinoptions:append('#1') -- allow >> on '#' lines when 'cindent' is on
+        vim.opt_local.indentkeys:remove('0#') -- don't re-indent when '#' is typed first
+        vim.opt_local.cinkeys:remove('0#')
+    end,
+})

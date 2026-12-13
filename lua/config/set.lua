@@ -19,17 +19,9 @@ vim.opt.softtabstop   = 0
 vim.opt.shiftwidth    = 0
 vim.opt.expandtab     = true
 
-vim.opt.smartindent   = true
+-- Use Tree-sitter indentation (plugin/treesitter.lua)
+vim.opt.smartindent   = false
 vim.opt.cindent       = false
-
--- vim.opt.autoindent    = false
--- vim.opt.smartindent   = false
--- vim.opt.cindent       = false
--- vim.opt.indentexpr    = 'v:lua.vim.treesitter.indent()'
-
--- vim.opt.foldmethod    = 'expr'
--- vim.opt.foldexpr      = 'v:lua.vim.treesitter.foldexpr()'
--- vim.opt.foldenable    = false
 
 vim.opt.foldmethod     = 'indent'
 vim.opt.foldignore     = ''
