@@ -1,8 +1,6 @@
-local M = {}
+require('nvim-treesitter.query_predicates')
 
-function M.indentexpr()
+return { indentexpr = function()
   return require('nvim-treesitter.indent').get_indent(vim.v.lnum)
-end
-
-return M
+end }
 
