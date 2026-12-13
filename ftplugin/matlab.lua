@@ -18,6 +18,6 @@ vim.keymap.set('n', 'K', function()
 end, { buf = 0 })
 
 vim.keymap.set('n', 'gri', function()
-    vim.lsp.buf.definition()
+    vim.lsp.buf.definition({ on_list = require('common.LspJump') })
 end, { buf = 0 })
 

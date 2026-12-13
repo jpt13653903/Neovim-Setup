@@ -57,6 +57,10 @@ vim.keymap.set({ 'n', 'i' }, '<C-k>', function()
     vim.lsp.buf.signature_help()
 end)
 
+vim.keymap.set('n', 'gri', function()
+    vim.lsp.buf.implementation({ on_list = require('common.LspJump') })
+end)
+
 vim.keymap.set('n', 'grD', function()
     vim.lsp.buf.declaration()
 end)
