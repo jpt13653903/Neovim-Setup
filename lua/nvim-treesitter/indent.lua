@@ -79,6 +79,13 @@ local function memoize(fn, hash_fn)
   end
 end
 
+--- The number of levels a capture adds or removes: (#set! indent.levels N)
+---@param metadata table?
+---@return integer
+local function levels(metadata)
+  return tonumber(metadata and metadata['indent.levels']) or 1
+end
+
 local get_indents = memoize(function(bufnr, root, lang)
   ---@type table<string,table<string,table>>
   local map = {
@@ -98,7 +105,14 @@ local get_indents = memoize(function(bufnr, root, lang)
   end
   for id, node, metadata in query:iter_captures(root, bufnr) do
     if assert(query.captures[id]):sub(1, 1) ~= '_' then
-      map[query.captures[id]][node:id()] = metadata or {}
+      -- Merge, so that a node captured by more than one pattern keeps
+      -- every property (e.g. indent.levels) regardless of pattern order
+      local captures = map[query.captures[id]]
+      local entry = captures[node:id()] or {}
+      for key, value in pairs(metadata or {}) do
+        entry[key] = value
+      end
+      captures[node:id()] = entry
     end
   end
 
@@ -177,7 +191,8 @@ function M.get_indent(lnum)
   -- tracks to ensure multiple indent levels are not applied for same line
   local is_processed_by_row = {} --- @type table<integer,boolean>
 
-  if node and q['indent.zero'][node:id()] then
+  -- (#set! indent.disable 1) on an @indent.zero capture turns it off again
+  if node and q['indent.zero'][node:id()] and not q['indent.zero'][node:id()]['indent.disable'] then
     return 0
   end
 
@@ -216,7 +231,10 @@ function M.get_indent(lnum)
         or (q['indent.dedent'][node:id()] and srow ~= lnum - 1)
       )
     then
-      indent = indent - indent_size
+      local metadata = (q['indent.branch'][node:id()] and srow == lnum - 1)
+          and q['indent.branch'][node:id()]
+        or q['indent.dedent'][node:id()]
+      indent = indent - indent_size * levels(metadata)
       is_processed = true
     end
 
@@ -235,7 +253,7 @@ function M.get_indent(lnum)
         and (srow ~= lnum - 1 or q['indent.begin'][node:id()]['indent.start_at_same_line'])
       )
     then
-      indent = indent + indent_size
+      indent = indent + indent_size * levels(q['indent.begin'][node:id()])
       is_processed = true
     end
 
