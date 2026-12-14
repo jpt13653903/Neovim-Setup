@@ -72,20 +72,20 @@ local goto_file = function(opts)
 end
 --------------------------------------------------------------------------------
 
-vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg', builtin.git_files,  {})
-vim.keymap.set('n', '<leader>fo', builtin.oldfiles,   {})
-vim.keymap.set('n', '<leader>fm', builtin.marks,      {})
-vim.keymap.set('n', '<leader>fb', builtin.buffers,    {})
-vim.keymap.set('n', '<leader>fh', builtin.help_tags,  {})
-vim.keymap.set('n', '<leader>gf', goto_file,          {})
+vim.keymap.set('n', '<leader>ff', function() builtin.find_files ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fg', function() builtin.git_files  ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fo', function() builtin.oldfiles   ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fm', function() builtin.marks      ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fb', function() builtin.buffers    ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fh', function() builtin.help_tags  ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>gf', function() goto_file          ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
 
-vim.keymap.set('n', '<leader>fs', builtin.lsp_document_symbols, {})
-vim.keymap.set('n', '<leader>fd', builtin.lsp_definitions,      {})
-vim.keymap.set('n', '<leader>fi', builtin.lsp_implementations,  {})
-vim.keymap.set('n', '<leader>fr', builtin.lsp_references,       {})
+vim.keymap.set('n', '<leader>fs', function() builtin.lsp_document_symbols ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fd', function() builtin.lsp_definitions      ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fi', function() builtin.lsp_implementations  ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>fr', function() builtin.lsp_references       ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
 
-vim.keymap.set('n', '<leader>*', builtin.grep_string, {})
-vim.keymap.set('n', '<leader>/', live_multigrep,      {})
+vim.keymap.set('n', '<leader>*',  function() builtin.grep_string ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
+vim.keymap.set('n', '<leader>/',  function() live_multigrep      ({ cwd = vim.fn.getcwd(-1, -1) }) end, {})
 --------------------------------------------------------------------------------
 
